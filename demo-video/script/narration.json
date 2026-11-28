@@ -1,0 +1,57 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "scenes": [
+    {
+      "id": "hook",
+      "lines": [
+        { "id": "l1", "text": "Free period. You climb three floors to the lab... and every seat is taken." }
+      ]
+    },
+    {
+      "id": "reveal",
+      "lines": [
+        { "id": "l2", "text": "Meet SITTO: live seat booking for your campus labs and libraries." }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "lines": [
+        { "id": "l3", "text": "Sign in with your student account." },
+        { "id": "l4", "text": "Your dashboard shows campus time, whether booking is open, and how many seats are free right now." }
+      ]
+    },
+    {
+      "id": "find",
+      "lines": [
+        { "id": "l5", "text": "Pick a building, then a floor, then a room. Say, Computer Lab 4 on the third floor." }
+      ]
+    },
+    {
+      "id": "map",
+      "lines": [
+        { "id": "l6", "text": "Here's the room in 3D. Drag to turn it. The whiteboard marks the front, and colours show what's free, reserved, or taken." },
+        { "id": "l7", "text": "Tap a green seat to pick it, and a pin marks your choice. Prefer a flat plan? Switch to top view." }
+      ]
+    },
+    {
+      "id": "book",
+      "lines": [
+        { "id": "l8", "text": "Choose a start time, and how long you need. Up to three hours." },
+        { "id": "l9", "text": "Confirm, and you get a QR pass. Scan it at the door within fifteen minutes, or the seat goes back to everyone else." }
+      ]
+    },
+    {
+      "id": "montage",
+      "lines": [
+        { "id": "l10", "text": "Your bookings live in one place. It works on your phone. And staff get an admin console for the whole campus." }
+      ]
+    },
+    {
+      "id": "outro",
+      "lines": [
+        { "id": "l11", "text": "SITTO. Find a seat before the bell." }
+      ]
+    }
+  ]
+}
