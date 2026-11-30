@@ -51,7 +51,10 @@ class Config:
     TRUSTED_PROXY_COUNT = int(_env("TRUSTED_PROXY_COUNT", "0") or 0)
 
     # Sign-up restrictions
-    ALLOWED_EMAIL_DOMAINS = [d.lower().lstrip("@") for d in _env_list("ALLOWED_EMAIL_DOMAINS")]
+    # Empty or "*" means any email address may sign up
+    ALLOWED_EMAIL_DOMAINS = [
+        d.lower().lstrip("@") for d in _env_list("ALLOWED_EMAIL_DOMAINS") if d.strip() != "*"
+    ]
     MIN_PASSWORD_LENGTH = int(_env("MIN_PASSWORD_LENGTH", "8") or 8)
     PRIVACY_POLICY_VERSION = _env("PRIVACY_POLICY_VERSION", "2026-10-17")
 

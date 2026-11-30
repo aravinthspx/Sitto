@@ -54,6 +54,13 @@ export function LoginPage() {
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [loading, setLoading] = useState(false);
+  // The free API host sleeps when idle; tell people why the first sign-in is slow
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!loading) { setSlow(false); return; }
+    const t = setTimeout(() => setSlow(true), 5000);
+    return () => clearTimeout(t);
+  }, [loading]);
   const [shake, setShake] = useState(false);
 
   const modeTimer = useRef(null);
@@ -324,7 +331,7 @@ export function LoginPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       onBlur={handleEmailBlur}
-                      placeholder={role === 'admin' ? 'staff@srmist.edu.in' : 'you@srmist.edu.in'}
+                      placeholder={role === 'admin' ? 'staff@college.edu' : 'you@example.com'}
                       autoComplete="email"
                       required
                       className="w-full h-11 pl-10 pr-4 rounded-xl glass-input text-[#15140F] placeholder-[#6E6A60] text-sm focus:border-[#2E4BFF] focus:ring-2 focus:ring-[#2E4BFF]/20 outline-none transition-all"
@@ -468,7 +475,7 @@ export function LoginPage() {
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Processing...</span>
+                      <span>{slow ? 'Waking up the server… up to a minute' : 'Processing...'}</span>
                     </>
                   ) : (
                     <>

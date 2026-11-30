@@ -39,8 +39,8 @@ services:
         sync: false
       - key: FRONTEND_URL           # same as above
         sync: false
-      - key: ALLOWED_EMAIL_DOMAINS
-        value: srmist.edu.in
+      - key: ALLOWED_EMAIL_DOMAINS  # "*" = any email; or e.g. srmist.edu.in
+        value: "*"
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_KEY           # Supabase secret / service-role key

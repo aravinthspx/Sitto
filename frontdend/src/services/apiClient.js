@@ -10,6 +10,8 @@ class ApiError extends Error {
 }
 
 const SERVER_UNREACHABLE = "Can't reach the SITTO server. Check that the backend is running and try again.";
+// The free API host sleeps when idle and needs up to about a minute to wake up
+export const WAKE_TIMEOUT_MS = 75000;
 
 export function clearSession() {
   sessionStorage.removeItem('token');
@@ -49,9 +51,10 @@ function refreshSession() {
 
 async function request(endpoint, options = {}, isRetry = false) {
   const url = `${API_BASE_URL}${endpoint}`;
+  const { timeoutMs = API_TIMEOUT_MS, ...fetchOptions } = options;
   
   const controller = new AbortController();
-  const id = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+  const id = setTimeout(() => controller.abort(), timeoutMs);
   
   const defaultHeaders = {
     'Content-Type': 'application/json',
@@ -65,10 +68,10 @@ async function request(endpoint, options = {}, isRetry = false) {
 
   try {
     const response = await fetch(url, {
-      ...options,
+      ...fetchOptions,
       headers: {
         ...defaultHeaders,
-        ...options.headers,
+        ...fetchOptions.headers,
       },
       signal: controller.signal,
     });
@@ -112,7 +115,7 @@ async function request(endpoint, options = {}, isRetry = false) {
   } catch (error) {
     clearTimeout(id);
     if (error.name === 'AbortError') {
-      throw new ApiError('Request timed out', 408, null, true);
+      throw new ApiError('The SITTO server is taking too long to respond. Please try again in a minute.', 408, null, true);
     }
     if (error instanceof ApiError) {
       throw error;
@@ -134,7 +137,7 @@ export const apiClient = {
     }
     return request(url, { method: 'GET' });
   },
-  post: (endpoint, body) => request(endpoint, { method: 'POST', body: JSON.stringify(body) }),
+  post: (endpoint, body, opts = {}) => request(endpoint, { ...opts, method: 'POST', body: JSON.stringify(body) }),
   put: (endpoint, body) => request(endpoint, { method: 'PUT', body: JSON.stringify(body) }),
   delete: (endpoint) => request(endpoint, { method: 'DELETE' }),
 };

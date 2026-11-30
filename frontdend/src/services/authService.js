@@ -1,6 +1,6 @@
 import { USE_MOCK } from './config';
 import { mockStore } from '../mocks/mockStore';
-import { apiClient, clearSession } from './apiClient';
+import { apiClient, clearSession, WAKE_TIMEOUT_MS } from './apiClient';
 import { disablePush } from './pushService';
 
 export async function login(credentials) {
@@ -24,7 +24,7 @@ export async function login(credentials) {
     return { token, user };
   }
 
-  const raw = await apiClient.post('/auth/login', credentials);
+  const raw = await apiClient.post('/auth/login', credentials, { timeoutMs: WAKE_TIMEOUT_MS });
   sessionStorage.setItem('token', raw.token || raw.access_token);
   if (raw.refresh_token) {
     sessionStorage.setItem('refresh_token', raw.refresh_token);
@@ -72,7 +72,7 @@ export async function signup(credentials) {
     password: credentials.password,
     name: credentials.name,
     accepted_privacy: credentials.acceptedPrivacy === true,
-  });
+  }, { timeoutMs: WAKE_TIMEOUT_MS });
 }
 
 export async function resetPassword(email) {
