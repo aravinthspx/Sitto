@@ -1,0 +1,14 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "scenes": [
+    { "id": "hook",    "lines": [ { "id": "s1", "text": "Three floors up... and every seat is gone?" } ] },
+    { "id": "reveal",  "lines": [ { "id": "s2", "text": "Not anymore. This is SITTO." } ] },
+    { "id": "login",   "lines": [ { "id": "s3", "text": "Sign in, and see live seats across campus." } ] },
+    { "id": "find",    "lines": [ { "id": "s4", "text": "Pick a building. Pick a floor. Pick a lab." } ] },
+    { "id": "map",     "lines": [ { "id": "s5", "text": "Spin the room in 3D, and tap the seat you want." } ] },
+    { "id": "book",    "lines": [ { "id": "s6", "text": "Choose your time. Confirm." } ] },
+    { "id": "pass",    "lines": [ { "id": "s7", "text": "Your QR pass is ready. Just scan in at the door." } ] },
+    { "id": "outro",   "lines": [ { "id": "s8", "text": "SITTO. Find a seat before the bell." } ] }
+  ]
+}

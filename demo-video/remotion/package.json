@@ -7,13 +7,17 @@
     "studio": "remotion studio",
     "render": "remotion render SittoDemo out/sitto-demo.mp4",
     "srt": "node scripts/export-srt.mjs",
-    "still": "remotion still SittoDemo out/still.png"
+    "still": "remotion still SittoDemo out/still.png",
+    "render-short": "remotion render SittoShort out/sitto-short.mp4",
+    "srt-short": "node scripts/export-srt-short.mjs",
+    "still-short": "remotion still SittoShort out/still-short.png"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/instrument-sans": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@remotion/cli": "4.0.242",
+    "@remotion/transitions": "4.0.242",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "remotion": "4.0.242"

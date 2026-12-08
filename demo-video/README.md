@@ -7,6 +7,8 @@ This folder holds a 71.6 s animated product demo of SITTO, an editable Remotion 
 | Video (1920×1080, 30 fps, H.264 + AAC) | `remotion/out/sitto-demo.mp4` |
 | Captions (SRT) | `remotion/out/sitto-demo.srt` |
 | Narration script and shot list | `script/SCRIPT.md` (lines live in `script/narration.json`) |
+| Vertical Short (1080×1920, 27 s, for Shorts/Reels) | `remotion/out/sitto-short.mp4` + `sitto-short.srt` |
+| Short timeline (scenes, transitions, animations) | `script/SHORT_TIMELINE.md` |
 | Asset and license list | `ASSETS_AND_LICENSES.md` |
 | Editable project | `remotion/` |
 
@@ -46,6 +48,12 @@ cd remotion; npm install
 npm run studio            # live editor at localhost:3000
 npm run render            # -> out/sitto-demo.mp4
 npm run srt               # -> out/sitto-demo.srt
+
+# The vertical Short: phone-size capture, its own voice-over, then render
+node capture/capture-mobile.mjs          # (from demo-video/, mock server on :5174)
+python audio/make_voice.py short
+npm run render-short      # -> out/sitto-short.mp4
+npm run srt-short         # -> out/sitto-short.srt
 ```
 
 Tweak points:
